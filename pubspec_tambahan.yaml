@@ -1,0 +1,16 @@
+# Tambahkan di pubspec.yaml (Praktik 3 dan 4)
+
+version: 1.0.0+1   # ganti baris version yang sudah ada
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.13.1   # tambahkan baris ini
+
+# Tulis di LUAR dev_dependencies, rata kiri (sejajar dengan "flutter:")
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/icon/icon.png"

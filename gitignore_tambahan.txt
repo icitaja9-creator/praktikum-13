@@ -1,0 +1,9 @@
+# Keystore
+android/key.properties
+*.jks
+*.keystore
+
+# Build
+build/
+.dart_tool/
+.flutter-plugins

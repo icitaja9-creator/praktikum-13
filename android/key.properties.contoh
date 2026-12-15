@@ -1,0 +1,5 @@
+# Salin jadi android/key.properties (tanpa ".contoh"), lalu ganti isinya.
+storePassword=GANTI_PASSWORD_KEYSTORE
+keyPassword=GANTI_PASSWORD_KEYSTORE
+keyAlias=upload
+storeFile=C:/Users/NAMA_USER_WINDOWS/upload-keystore.jks

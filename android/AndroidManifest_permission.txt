@@ -1,0 +1,14 @@
+<!-- Letakkan di android/app/src/main/AndroidManifest.xml, di atas <application> -->
+<!-- INTERNET wajib ada di sini: bawaan Flutter hanya menaruhnya di manifest debug,
+     tanpa ini alamat (Nominatim) dan upload gagal di APK release. -->
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.CAMERA"/>
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+<uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+
+<!-- Praktik 2: nama aplikasi -->
+<application
+    android:label="Laporan Media"
+    android:icon="@mipmap/ic_launcher">
