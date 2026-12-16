@@ -158,7 +158,23 @@ class _LaporanPageState extends State<LaporanPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Laporan Foto + Lokasi'),
+        toolbarHeight: 76,
+        flexibleSpace: const DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xFF1E1B4B), Color(0xFF6D28D9)],
+            ),
+          ),
+        ),
+        title: const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Laporan Media',
+                style: TextStyle(fontWeight: FontWeight.w800)),
+            Text('Foto dan lokasi kejadian',
+                style: TextStyle(fontSize: 13)),
+          ],
+        ),
         actions: [
           IconButton(
             tooltip: 'Daftar Laporan',
@@ -220,17 +236,28 @@ class _LaporanPageState extends State<LaporanPage> {
   Widget _buildPreviewFoto() {
     if (_foto != null) {
       return ClipRRect(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(20),
         child: Image.memory(_foto!, height: 220, fit: BoxFit.cover),
       );
     }
     return Container(
       height: 220,
       decoration: BoxDecoration(
-        color: Colors.grey[200],
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(20),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFE0E7FF), Color(0xFFFFE4E0)],
+        ),
       ),
-      child: const Center(child: Text('Belum ada foto')),
+      child: const Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.add_a_photo_rounded, size: 56, color: Color(0xFF4338CA)),
+          SizedBox(height: 8),
+          Text('Belum ada foto'),
+        ],
+      ),
     );
   }
 

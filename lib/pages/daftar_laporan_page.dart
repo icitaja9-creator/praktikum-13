@@ -24,33 +24,28 @@ class DaftarLaporanPage extends StatelessWidget {
                   itemBuilder: (context, index) {
                     final item = daftar[index];
                     return Card(
-                      child: ListTile(
-                        leading: ClipRRect(
-                          borderRadius: BorderRadius.circular(8),
-                          child: Image.memory(
-                            item.foto,
-                            width: 64,
-                            height: 64,
-                            fit: BoxFit.cover,
+                      clipBehavior: Clip.antiAlias,
+                      margin: const EdgeInsets.only(bottom: 16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Image.memory(item.foto,
+                              height: 180, fit: BoxFit.cover, cacheWidth: 900),
+                          ListTile(
+                            title: Text(item.catatan,
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.w700)),
+                            subtitle: Text('${item.alamat}\n'
+                                '${item.koordinat}\n${item.waktuFormat}'),
+                            trailing: IconButton(
+                              icon: const Icon(Icons.delete_outline),
+                              tooltip: 'Hapus',
+                              onPressed: () => context
+                                  .read<LaporanProvider>()
+                                  .hapus(index),
+                            ),
                           ),
-                        ),
-                        title: Text(
-                          item.catatan,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        subtitle: Text(
-                          '${item.alamat}\n'
-                          '${item.koordinat}\n'
-                          '${item.waktuFormat}',
-                        ),
-                        isThreeLine: true,
-                        trailing: IconButton(
-                          icon: const Icon(Icons.delete, color: Colors.red),
-                          tooltip: 'Hapus',
-                          onPressed: () =>
-                              context.read<LaporanProvider>().hapus(index),
-                        ),
+                        ],
                       ),
                     );
                   },

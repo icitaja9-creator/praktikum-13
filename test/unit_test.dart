@@ -1,40 +1,35 @@
-import 'package:flutter_test/flutter_test.dart';
+import 'dart:typed_data';
 
-int tambah(int a, int b) => a + b;
-int kurang(int a, int b) => a - b;
-double rataRata(List<int> nilai) {
-  if (nilai.isEmpty) return 0;
-  return nilai.reduce((a, b) => a + b) / nilai.length;
-}
+import 'package:flutter_test/flutter_test.dart';
+import 'package:praktikum_12_media/models/laporan.dart';
+import 'package:praktikum_12_media/providers/laporan_provider.dart';
+import 'package:praktikum_12_media/utils/validator.dart';
+
+Laporan contoh(String catatan) => Laporan(
+      foto: Uint8List(0),
+      latitude: -0.9,
+      longitude: 100.35,
+      alamat: 'Padang',
+      catatan: catatan,
+      waktu: DateTime(2026, 1, 5, 8, 7),
+    );
 
 void main() {
-  group('Fungsi tambah', () {
-    test('positif + positif', () {
-      expect(tambah(2, 3), 5);
-    });
-    test('negatif + positif', () {
-      expect(tambah(-2, 3), 1);
-    });
-    test('nol + nol', () {
-      expect(tambah(0, 0), 0);
-    });
+  test('koordinat memakai 6 desimal', () {
+    expect(contoh('a').koordinat, '-0.900000, 100.350000');
   });
-
-  group('Fungsi kurang', () {
-    test('5 - 3 = 2', () {
-      expect(kurang(5, 3), 2);
-    });
-    test('3 - 5 = -2', () {
-      expect(kurang(3, 5), -2);
-    });
+  test('waktu diformat dua digit', () {
+    expect(contoh('a').waktuFormat, '05/01/2026 08:07');
   });
-
-  group('Fungsi rataRata', () {
-    test('list kosong', () {
-      expect(rataRata([]), 0);
-    });
-    test('list [10, 20, 30]', () {
-      expect(rataRata([10, 20, 30]), 20);
-    });
+  test('laporan terbaru di urutan atas, lalu bisa dihapus', () {
+    final p = LaporanProvider()
+      ..tambah(contoh('lama'))
+      ..tambah(contoh('baru'));
+    expect(p.laporan.first.catatan, 'baru');
+    p.hapus(0);
+    expect(p.laporan.single.catatan, 'lama');
+  });
+  test('bagi dengan nol memicu assert', () {
+    expect(() => bagi(10, 0), throwsA(isA<AssertionError>()));
   });
 }
